@@ -149,7 +149,7 @@
         <div class="hero-art" aria-label="Ilustração de animais de estimação">
           <div class="art-blob"></div>
           <div class="pet-card"><div class="pet-emoji">🐶 🐱</div><strong>Amor que vira cuidado</strong><span>Por eles. Com a comunidade.</span></div>
-          <div class="floating-note">Toda vida importa <small>Ajude como puder 🧡</small></div>
+          <div class="floating-note">Toda vida importa sim<small>Ajude como puder 🧡</small></div>
         </div>
       </div>
     </section>
@@ -217,8 +217,8 @@
           <span class="eyebrow">Toda ajuda conta</span>
           <h2>Vamos cuidar de quem precisa?</h2>
           <p>Quer doar ração, apoiar uma campanha de castração, compartilhar um caso ou oferecer ajuda voluntária? Entre em contato para combinar os detalhes com segurança.</p>
-          <a class="btn" id="contactButton" href="mailto:CONTATO_A_CONFIGURAR">Falar com Vannia <span>→</span></a>
-          <p class="notice" id="contactNotice">Contato ainda não configurado. Atualize o endereço de e-mail ou WhatsApp no arquivo index.html antes de divulgar.</p>
+          <a class="btn" id="contactButton" href="https://wa.me/558589303322" target="_blank" rel="noopener noreferrer">Falar com Vannia <span>→</span></a>
+          <p class="notice" id="contactNotice">Ao clicar, você será direcionado ao WhatsApp para conversar com Vannia.</p>
         </div>
       </div>
     </section>
@@ -233,18 +233,21 @@
 
   <script>
     // PERSONALIZE ANTES DE PUBLICAR:
-    // 1) Troque o e-mail abaixo pelo contato real.
-    // 2) Edite os textos e atualizações diretamente no HTML.
-    // 3) Não publique chave PIX, telefone ou dados pessoais sem revisar a segurança.
+    // Deixe whatsapp: "" se quiser o campo vazio para digitar depois.
     const CONFIG = {
       contactEmail: "", // Ex.: "contato@seudominio.com.br"
-      whatsapp: ""      // Ex.: "5585999999999" (somente números, com código do país)
+      whatsapp: "558589303322", // Apenas números: código do país + DDD + número
+      whatsappMessage: "Olá Vannia! Vim pelo site Patas que Transformam e gostaria de ajudar."
     };
 
     const contactButton = document.getElementById("contactButton");
     const contactNotice = document.getElementById("contactNotice");
     if (CONFIG.whatsapp) {
-      contactButton.href = `https://wa.me/${CONFIG.whatsapp}`;
+      const cleanNumber = CONFIG.whatsapp.replace(/\D/g, "");
+      const textParam = CONFIG.whatsappMessage
+        ? `?text=${encodeURIComponent(CONFIG.whatsappMessage)}`
+        : "";
+      contactButton.href = `https://wa.me/${cleanNumber}${textParam}`;
       contactButton.target = "_blank";
       contactButton.rel = "noopener noreferrer";
       contactNotice.textContent = "Ao clicar, você será direcionado ao WhatsApp para conversar com Vannia.";
