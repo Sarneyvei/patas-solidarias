@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f16b35">
+  <meta name="description" content="Acompanhe as ações de Vannia Ferreira em apoio aos animais de rua: campanhas de castração, arrecadação de ração e histórias de adoção.">
+  <title>Patas que Transformam | Vannia Ferreira</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #ed6b35;
+      --orange-dark: #c94f24;
+      --ink: #28251f;
+      --muted: #716c63;
+      --cream: #fffaf3;
+      --paper: #ffffff;
+      --line: #eee5d9;
+      --green: #527b55;
+      --shadow: 0 16px 45px rgba(54, 39, 23, .09);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: #28251f; color: #fff; font-size: .86rem; padding: 9px 0; text-align: center; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,250,243,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(238,229,217,.8); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: Nunito, sans-serif; font-weight: 900; font-size: 1.12rem; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px; background: var(--orange); color: white; font-size: 1.55rem; }
+    .brand small { display: block; color: var(--muted); font: 600 .72rem "DM Sans", sans-serif; letter-spacing: .02em; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: .92rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--orange-dark); }
+    .menu-btn { display: none; border: 0; background: transparent; font-size: 1.6rem; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 21px; background: var(--orange); color: #fff; font-weight: 800; cursor: pointer; transition: .2s; box-shadow: 0 8px 20px rgba(237,107,53,.2); }
+    .btn:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
+    .hero { padding: 76px 0 65px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--orange-dark); background: #ffeadf; padding: 7px 13px; border-radius: 999px; font-size: .82rem; font-weight: 800; }
+    h1,h2,h3 { font-family: Nunito, sans-serif; line-height: 1.12; }
+    h1 { font-size: clamp(2.65rem, 5vw, 4.55rem); letter-spacing: -.045em; margin: 20px 0; }
+    h1 span { color: var(--orange); }
+    .hero p { max-width: 570px; color: var(--muted); font-size: 1.1rem; margin: 0 0 27px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-art { min-height: 400px; position: relative; display: grid; place-items: center; }
+    .art-blob { position: absolute; width: 360px; height: 360px; border-radius: 48% 52% 60% 40%; background: #ffe2d0; transform: rotate(-12deg); }
+    .pet-card { position: relative; width: min(100%, 390px); min-height: 340px; border-radius: 35px; background: linear-gradient(145deg,#f9a36e,#ed6b35); display: flex; align-items: center; justify-content: center; flex-direction: column; color: #fff; box-shadow: var(--shadow); overflow: hidden; }
+    .pet-card:before,.pet-card:after { content: "✦"; position: absolute; color: rgba(255,255,255,.45); font-size: 2.4rem; }
+    .pet-card:before { top: 32px; left: 35px; } .pet-card:after { bottom: 30px; right: 35px; }
+    .pet-emoji { font-size: 8rem; filter: drop-shadow(0 12px 8px rgba(90,40,15,.16)); line-height: 1.2; }
+    .pet-card strong { font: 900 1.5rem Nunito,sans-serif; margin-top: 12px; }
+    .pet-card span { font-size: .9rem; opacity: .92; }
+    .floating-note { position: absolute; right: -10px; bottom: 24px; background: white; border-radius: 18px; padding: 14px 18px; box-shadow: var(--shadow); font-weight: 800; transform: rotate(3deg); }
+    .floating-note small { display: block; color: var(--muted); font-weight: 600; }
+    section { padding: 70px 0; }
+    .section-head { max-width: 670px; margin: 0 auto 35px; text-align: center; }
+    .section-head h2 { font-size: clamp(2rem, 3.5vw, 3rem); margin: 13px 0; letter-spacing: -.03em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; align-items: center; }
+    .about-visual { min-height: 300px; border-radius: var(--radius); background: #e9eee1; display: grid; place-items: center; font-size: 7rem; position: relative; overflow: hidden; }
+    .about-visual:after { content: "Cuidado • Respeito • Amor"; position: absolute; bottom: 20px; background: white; padding: 9px 17px; border-radius: 99px; font-size: .8rem; font-weight: 800; color: var(--green); }
+    .about-copy h2 { font-size: 2.5rem; margin: 0 0 17px; }
+    .about-copy p { color: var(--muted); }
+    .signature { color: var(--orange-dark); font-weight: 900; margin-top: 20px; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 8px 25px rgba(54,39,23,.04); }
+    .card-visual { min-height: 155px; display: grid; place-items: center; background: #ffe9dc; font-size: 4.1rem; }
+    .card:nth-child(2) .card-visual { background: #e9eee1; } .card:nth-child(3) .card-visual { background: #f8edc9; }
+    .card-body { padding: 22px; }
+    .tag { display: inline-block; color: var(--orange-dark); background: #fff0e8; border-radius: 99px; padding: 5px 10px; font-size: .72rem; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; }
+    .card h3 { font-size: 1.3rem; margin: 13px 0 8px; }
+    .card p { color: var(--muted); font-size: .93rem; margin: 0 0 14px; }
+    .text-link { color: var(--orange-dark); font-weight: 900; font-size: .9rem; }
+    .campaign-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    .campaign-box { border-radius: var(--radius); background: #29261f; color: white; padding: 34px; }
+    .campaign-box.light { background: #fbe5d7; color: var(--ink); }
+    .campaign-box h3 { font-size: 1.65rem; margin: 10px 0; }
+    .campaign-box p { color: inherit; opacity: .78; }
+    .campaign-icon { font-size: 2.5rem; }
+    .campaign-box .btn { margin-top: 12px; }
+    .updates { display: grid; gap: 15px; }
+    .update { display: grid; grid-template-columns: 75px 1fr; gap: 18px; align-items: start; background: white; padding: 20px; border: 1px solid var(--line); border-radius: 18px; }
+    .update-date { background: #fff0e8; color: var(--orange-dark); border-radius: 14px; padding: 10px 5px; text-align: center; font-weight: 900; font-size: .8rem; }
+    .update-date strong { display: block; font-size: 1.35rem; }
+    .update h3 { margin: 0 0 5px; font-size: 1.12rem; }
+    .update p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .transparency { background: #e9eee1; }
+    .transparency-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 35px; }
+    .transparency h2 { font-size: 2.5rem; margin: 0 0 15px; }
+    .transparency p { color: #5d6658; }
+    .transparency-list { display: grid; gap: 12px; }
+    .transparency-item { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.75); padding: 15px; border-radius: 14px; font-weight: 700; }
+    .check { width: 28px; height: 28px; display: grid; place-items: center; background: #d5e6d0; color: var(--green); border-radius: 50%; flex: 0 0 auto; }
+    .contact { text-align: center; }
+    .contact-panel { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 45px 25px; box-shadow: var(--shadow); }
+    .contact-panel h2 { font-size: clamp(2rem,4vw,3rem); margin: 0 0 12px; }
+    .contact-panel p { color: var(--muted); max-width: 620px; margin: 0 auto 23px; }
+    footer { background: #28251f; color: white; padding: 30px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    footer p { margin: 0; color: #c7c0b5; font-size: .85rem; }
+    footer a { color: #ffb18b; font-weight: 800; }
+    .notice { font-size: .78rem; color: #c7c0b5; margin-top: 10px !important; }
+    @media (max-width: 800px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--cream); padding: 20px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.open { display: flex; } .menu-btn { display: block; }
+      .hero { padding-top: 48px; } .hero-grid,.about-grid,.transparency-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 330px; } .art-blob { width: 290px; height: 290px; } .pet-card { min-height: 290px; width: min(100%,340px); }
+      .cards { grid-template-columns: 1fr; } .campaign-wrap { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*:before,*:after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">🐾 Cada gesto de cuidado pode transformar uma vida.</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Patas que Transformam - início">
+        <span class="brand-mark">🐾</span>
+        <span>Patas que Transformam<small>Uma iniciativa de Vannia Ferreira</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#sobre">A iniciativa</a><a href="#acoes">Como ajudamos</a><a href="#campanhas">Campanhas</a><a href="#atualizacoes">Atualizações</a><a href="#transparencia">Transparência</a>
+        <a class="btn" href="#contato">Quero ajudar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">❤️ Proteção animal na prática</span>
+          <h1>Pequenas atitudes.<br><span>Vidas transformadas.</span></h1>
+          <p>Uma iniciativa independente de Vannia Ferreira para apoiar cães e gatos em situação de abandono, incentivar a castração e aproximar quem precisa de ajuda de quem pode ajudar.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#campanhas">Conheça as campanhas <span>→</span></a>
+            <a class="btn secondary" href="#atualizacoes">Acompanhe as ações</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de animais de estimação">
+          <div class="art-blob"></div>
+          <div class="pet-card"><div class="pet-emoji">🐶 🐱</div><strong>Amor que vira cuidado</strong><span>Por eles. Com a comunidade.</span></div>
+          <div class="floating-note">Toda vida importa <small>Ajude como puder 🧡</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-visual" aria-hidden="true">🐾</div>
+        <div class="about-copy">
+          <span class="eyebrow">Conheça a iniciativa</span>
+          <h2>Cuidado, respeito e responsabilidade.</h2>
+          <p>Meu nome é <strong>Vannia Ferreira</strong>. Esta iniciativa nasceu do desejo de ajudar animais que vivem nas ruas e precisam de alimentação, cuidados veterinários e uma oportunidade de encontrar um lar seguro.</p>
+          <p>O trabalho é construído com apoio voluntário e participação da comunidade. Cada campanha será divulgada aqui, com informações sobre necessidades, andamento e resultados.</p>
+          <div class="signature">Vannia Ferreira · Protetora independente</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="acoes">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Formas de ajudar</span><h2>Juntos, podemos fazer a diferença.</h2><p>As ações são organizadas conforme as necessidades identificadas e os recursos disponíveis.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-visual">🐕‍🦺</div><div class="card-body"><span class="tag">Saúde e prevenção</span><h3>Campanhas de castração</h3><p>Apoio à castração responsável para prevenir ninhadas indesejadas e contribuir para a saúde dos animais.</p><a class="text-link" href="#campanhas">Ver campanhas →</a></div></article>
+          <article class="card"><div class="card-visual">🥣</div><div class="card-body"><span class="tag">Alimentação</span><h3>Arrecadação de ração</h3><p>Mobilização para conseguir ração para cães e gatos que dependem de ajuda para se alimentar.</p><a class="text-link" href="#contato">Como contribuir →</a></div></article>
+          <article class="card"><div class="card-visual">🏡</div><div class="card-body"><span class="tag">Novos começos</span><h3>Histórias de sucesso</h3><p>Divulgação de resgates, recuperações e adoções responsáveis, respeitando a privacidade dos envolvidos.</p><a class="text-link" href="#atualizacoes">Acompanhar histórias →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="campanhas">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Participe</span><h2>Campanhas e necessidades</h2><p>Consulte as campanhas divulgadas e entre em contato para combinar a melhor forma de contribuir.</p></div>
+        <div class="campaign-wrap">
+          <div class="campaign-box"><div class="campaign-icon">✂️</div><span class="tag">Ação contínua</span><h3>Castração responsável</h3><p>Ajude a viabilizar atendimentos de castração. Antes de cada ação, serão informados local, critérios, quantidade de vagas e custos previstos.</p><a class="btn" href="#contato">Quero apoiar</a></div>
+          <div class="campaign-box light"><div class="campaign-icon">🐾</div><span class="tag">Doação de itens</span><h3>Ração para cães e gatos</h3><p>Ração seca ou úmida, dentro do prazo de validade e com embalagem íntegra, pode ajudar animais que precisam de alimentação.</p><a class="btn" href="#contato">Combinar uma doação</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atualizacoes">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Diário da iniciativa</span><h2>Acompanhe as ações</h2><p>Este espaço será atualizado com campanhas em andamento, entregas, resgates e resultados confirmados.</p></div>
+        <div class="updates">
+          <article class="update"><div class="update-date"><strong>01</strong>EXEMPLO</div><div><h3>Campanha de arrecadação de ração</h3><p>Espaço reservado para informar a meta, os itens recebidos, a destinação e fotos da entrega. Substitua este exemplo por uma ação real antes de publicar.</p></div></article>
+          <article class="update"><div class="update-date"><strong>02</strong>EXEMPLO</div><div><h3>Ação de castração</h3><p>Registre aqui a data, a quantidade de animais atendidos e os comprovantes ou informações do serviço, sempre com autorização para publicar imagens.</p></div></article>
+          <article class="update"><div class="update-date"><strong>03</strong>EXEMPLO</div><div><h3>Uma nova história feliz</h3><p>Conte a história de um animal resgatado ou adotado, com autorização do adotante e cuidado para não expor dados pessoais.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="transparency" id="transparencia">
+      <div class="container transparency-grid">
+        <div><span class="eyebrow">Confiança se constrói</span><h2>Transparência em cada ação.</h2><p>Quem contribui merece saber como a ajuda foi utilizada. Por isso, as campanhas devem apresentar objetivos, necessidades, resultados e registros das despesas ou entregas, preservando dados pessoais.</p></div>
+        <div class="transparency-list">
+          <div class="transparency-item"><span class="check">✓</span> Objetivo e necessidade de cada campanha</div>
+          <div class="transparency-item"><span class="check">✓</span> Registro das doações recebidas, quando aplicável</div>
+          <div class="transparency-item"><span class="check">✓</span> Comprovantes e prestação de contas</div>
+          <div class="transparency-item"><span class="check">✓</span> Fotos e resultados com autorização</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <div class="container">
+        <div class="contact-panel">
+          <span class="eyebrow">Toda ajuda conta</span>
+          <h2>Vamos cuidar de quem precisa?</h2>
+          <p>Quer doar ração, apoiar uma campanha de castração, compartilhar um caso ou oferecer ajuda voluntária? Entre em contato para combinar os detalhes com segurança.</p>
+          <a class="btn" id="contactButton" href="mailto:CONTATO_A_CONFIGURAR">Falar com Vannia <span>→</span></a>
+          <p class="notice" id="contactNotice">Contato ainda não configurado. Atualize o endereço de e-mail ou WhatsApp no arquivo index.html antes de divulgar.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>🐾 Patas que Transformam</strong><p>Iniciativa independente de Vannia Ferreira.</p></div>
+      <div><a href="#inicio">Voltar ao início ↑</a><p class="notice">© <span id="year"></span> · Feito com carinho pelos animais.</p></div>
+    </div>
+  </footer>
+
+  <script>
+    // PERSONALIZE ANTES DE PUBLICAR:
+    // 1) Troque o e-mail abaixo pelo contato real.
+    // 2) Edite os textos e atualizações diretamente no HTML.
+    // 3) Não publique chave PIX, telefone ou dados pessoais sem revisar a segurança.
+    const CONFIG = {
+      contactEmail: "", // Ex.: "contato@seudominio.com.br"
+      whatsapp: ""      // Ex.: "5585999999999" (somente números, com código do país)
+    };
+
+    const contactButton = document.getElementById("contactButton");
+    const contactNotice = document.getElementById("contactNotice");
+    if (CONFIG.whatsapp) {
+      contactButton.href = `https://wa.me/${CONFIG.whatsapp}`;
+      contactButton.target = "_blank";
+      contactButton.rel = "noopener noreferrer";
+      contactNotice.textContent = "Ao clicar, você será direcionado ao WhatsApp para conversar com Vannia.";
+    } else if (CONFIG.contactEmail) {
+      contactButton.href = `mailto:${CONFIG.contactEmail}`;
+      contactNotice.textContent = `Contato: ${CONFIG.contactEmail}`;
+    } else {
+      contactButton.href = "#";
+      contactButton.addEventListener("click", event => {
+        event.preventDefault();
+        alert("O contato ainda não foi configurado. Edite CONFIG no final do arquivo index.html.");
+      });
+    }
+
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(opened));
+      menuBtn.textContent = opened ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
